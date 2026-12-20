@@ -1,0 +1,24 @@
+{
+  "name": "autonomo-os",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AutonomoOS — Plataforma PWA offline-first y agéntica ($0/mes) para gestionar comercios de forma autónoma.",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build:packages": "pnpm --filter @autonomo/commerce-core build && pnpm --filter @autonomo/db build && pnpm --filter @autonomo/agents build",
+    "build": "pnpm build:packages && pnpm --filter @autonomo/api build && pnpm --filter @autonomo/mcp-server build && pnpm --filter @autonomo/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm build:packages && pnpm -r test",
+    "dev:api": "pnpm --filter @autonomo/api dev:node",
+    "dev:mcp": "pnpm --filter @autonomo/mcp-server dev:node",
+    "dev:web": "pnpm --filter @autonomo/web dev",
+    "seed": "pnpm --filter @autonomo/db seed"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

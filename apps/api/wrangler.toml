@@ -1,0 +1,13 @@
+name = "autonomo-os-api"
+main = "src/worker.ts"
+compatibility_date = "2026-01-15"
+compatibility_flags = ["nodejs_compat"]
+
+[triggers]
+crons = ["0 11 * * *"] # 08:00 America/Argentina/Buenos_Aires (UTC-3)
+
+[vars]
+AUTONOMO_MOCK_MODE = "true"
+STORE_ID = "store_casa_brava"
+GROQ_MODEL = "llama-3.3-70b-versatile"
+GEMINI_MODEL = "gemini-2.5-flash"

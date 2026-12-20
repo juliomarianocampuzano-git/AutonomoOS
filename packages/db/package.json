@@ -1,0 +1,37 @@
+{
+  "name": "@autonomo/db",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema.d.ts",
+      "import": "./dist/schema.js"
+    },
+    "./node-storage": {
+      "types": "./dist/node-storage.d.ts",
+      "import": "./dist/node-storage.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "seed": "tsc -p tsconfig.json && node dist/seed.js",
+    "db:push": "drizzle-kit push"
+  },
+  "dependencies": {
+    "@autonomo/commerce-core": "workspace:*",
+    "@neondatabase/serverless": "^0.10.4",
+    "drizzle-orm": "^0.41.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.30.6",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}
